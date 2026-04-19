@@ -1,0 +1,102 @@
+/* =========================
+   NUEVO ESTILO – Glass + Gradiente
+   ========================= */
+
+:root {
+    --bg-body: linear-gradient(135deg, #667eea, #764ba2);
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --text-title: #1f2937;
+    --text-description: #4b5563;
+    --accent: #8b5cf6;
+    --shadow: rgba(0, 0, 0, 0.15);
+    --img-ring: #8b5cf6;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-body: linear-gradient(135deg, #020617, #1e1b4b);
+        --bg-card: rgba(30, 41, 59, 0.85);
+        --text-title: #f9fafb;
+        --text-description: #cbd5f5;
+        --accent: #6366f1;
+        --shadow: rgba(0, 0, 0, 0.6);
+        --img-ring: #6366f1;
+    }
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: grid;
+    place-items: center;
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: var(--bg-body);
+}
+
+/* Tarjeta flotante */
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 45px 35px;
+    border-radius: 28px;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 25px 50px var(--shadow);
+    text-align: center;
+    animation: floatIn 0.8s ease;
+}
+
+/* Animación suave */
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Imagen con aro degradado */
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+    padding: 5px;
+    background: linear-gradient(135deg, var(--img-ring), transparent);
+}
+
+/* Título */
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-title);
+    margin: 0 0 10px;
+}
+
+/* Descripción */
+.description {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-description);
+    margin-top: 20px;
+    padding-top: 15px;
+    position: relative;
+}
+
+/* Línea decorativa */
+.description::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 10px;
+    transform: translateX(-50%);
+}
